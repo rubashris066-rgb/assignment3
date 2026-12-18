@@ -1,0 +1,23 @@
+Mini Project: Word Counter Program using Pointers & String
+#include <stdio.h>
+int main() {
+    char str[200];
+    char *p;
+    int words = 0;
+    printf("Enter a sentence: ");
+    fgets(str, sizeof(str), stdin);
+    p = str;
+    while(*p != '\0') {
+        if(*p != ' ' && *p != '\n' &&
+           (p == str || *(p-1) == ' ' || *(p-1) == '\n')) {
+            words++;
+        }
+        p++;
+    }
+    printf("Total words: %d", words);
+
+    return 0;
+}
+Output:
+Enter a sentence: I love Python programming
+Total words: 4
